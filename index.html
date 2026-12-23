@@ -1,0 +1,308 @@
+
+<!DOCTYPE html><!--Declares an HTML5 document-->
+<html lang="en"><!--Root element; declares document language-->
+
+<head><!--Contains page metadata and resources-->
+    <meta charset="UTF-8"><!--Supports a wide range of characters-->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--Helps the page adapt to different screen sizes-->
+
+    <meta name="description" content="SKINDERMO - AI-based skin lesion image analysis project">
+
+    <title>SKINDERMO | Skin Analysis</title><!--Sets the browser tab title-->
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body><!--Contains visible page content-->
+<header class="header">
+
+
+<nav class="navbar" aria-label="Main navigation">
+
+    <div class="logo">
+        <h2>SKINDERMO</h2>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#analysis">Skin Analysis</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <a href="#history">History</a>
+    </ul>
+
+    <div class="user-menu">
+        <span id="userName"></span>
+        <button type="button" id="logoutBtn">Logout</button>
+    </div>
+
+</nav>
+
+
+        <a href="login.html"class="login-btn">Login</a>
+
+    </nav>
+
+</header>
+
+<main>
+    <section id="home">
+        <section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Understand Your Skin
+            With AI-Powered Analysis
+        </h1>
+
+        <p>
+            SKINDERMO helps analyze skin lesion images
+            using artificial intelligence and deep learning.
+        </p>
+
+        <button class="analyze-btn">
+            Start Skin Analysis
+        </button>
+
+    </div>
+
+</section>
+<section class="about" id="about">
+    <div class="about-content">
+        <h2>About SKINDERMO</h2>
+        <p>
+            SKINDERMO is an AI-based skin lesion image analysis
+            system that uses deep learning models to analyze
+            dermoscopic images and explore skin lesion
+            classification.
+        </p>
+        <p>
+            The system also compares the performance of
+            different AI models using evaluation metrics.
+        </p>
+    </div>
+</section>
+    <section class="features" id="features">
+
+    <h2>Our Key Features</h2>
+
+    <div class="features-container">
+
+        <div class="feature-card">
+            <h3>Skin Image Analysis</h3>
+            <p>Upload skin images for AI-based analysis.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>AI Prediction</h3>
+            <p>Explore predictions from trained AI models.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Model Performance</h3>
+            <p>Compare model evaluation metrics.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Secure Access</h3>
+            <p>Access your account securely.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="analysis" id="analysis">
+    <div class="analysis-content">
+        <h2>Analyze Your Skin</h2>
+        <p>
+            Upload a dermoscopic skin lesion image to explore
+            AI-based image analysis.
+        </p>
+
+        <div class="upload-box">
+            <h3>Upload Skin Image</h3>
+            <p>Select a JPG or PNG image from your device</p>
+
+            <input
+                type="file"
+                id="skinImage"
+                accept=".jpg,.jpeg,.png"
+            >
+
+            <div id="imagePreview" style="margin: 15px 0;"></div>
+
+            <button type="button" class="upload-btn" id="analyzeBtn">
+                Analyze Image
+            </button>
+
+            <p id="statusMessage"></p>
+        </div>
+
+        <div id="predictionResults" style="display: none;">
+    <h3>AI Analysis Results</h3>
+
+    <div id="resultsContent"></div>
+
+    <div id="comparisonResults"></div>
+</div>
+
+        <p class="disclaimer">
+            Note: This is an educational prototype. AI outputs
+            are experimental and are not a medical diagnosis.
+        </p>
+    </div>
+</section>
+
+<section class="results" id="results">
+    <div class="results-content">
+        <h2>Analysis Results</h2>
+        <p>AI model predictions will appear here after image analysis.</p>
+
+        <div class="result-card">
+    <h3>Prediction Summary</h3>
+
+    <p>
+        Majority Prediction:
+        <strong id="majorityPrediction">Awaiting analysis</strong>
+    </p>
+
+    <p>
+        Average Probability:
+        <strong id="averagePrediction">--</strong>
+    </p>
+
+    <p>
+        Model Agreement:
+        <strong id="modelAgreement">--</strong>
+    </p>
+</div>
+
+        <h3 class="comparison-title">Model Performance Comparison</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ResNet50</td>
+                        <td>69.62</td>
+                        <td>62.87%</td>
+                        <td>70.30%</td>
+                        <td>60.55%</td>
+                    </tr>
+                    <tr>
+                        <td>DenseNet121</td>
+                        <td>79.07%</td>
+                        <td>66.30%</td>
+                        <td>74.27%</td>
+                        <td>63.25%</td>
+                    </tr>
+                    <tr>
+                        <td>InceptionV3</td>
+                        <td>75.08%</td>
+                        <td>61.78%</td>
+                        <td>68.42%</td>
+                        <td>58.54%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- Graphical Analysis Section -->
+<section class="graphical-analysis" id="graphical-analysis">
+    <div class="results-content">
+        <h2>Graphical Analysis</h2>
+        <p>
+            Visual comparison of predictions generated
+            by the three AI models.
+        </p>
+
+        <div class="charts-container">
+
+            <div class="chart-card">
+                <h3>Class-wise Probability Comparison</h3>
+                <canvas id="classProbabilityChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Model Confidence Comparison</h3>
+                <canvas id="modelConfidenceChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Model Prediction Agreement</h3>
+                <canvas id="modelAgreementChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Overall Model Performance</h3>
+                <canvas id="modelPerformanceChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ANALYSIS HISTORY SECTION -->
+<section class="history-section" id="history">
+    <div class="history-content">
+
+        <h2>My Analysis History</h2>
+
+        <p>
+            View your previously analyzed skin images
+            and AI prediction results.
+        </p>
+
+        <div id="historyMessage">
+            Loading your analysis history...
+        </div>
+
+        <div id="historyContainer"></div>
+
+        <p class="disclaimer">
+            AI outputs are experimental and are not a medical diagnosis.
+        </p>
+
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="contact-content">
+        <h2>Contact Us</h2>
+        <p>Have questions or suggestions? Get in touch with us.</p>
+
+        <p>Email: kalpanabt10@gmail.com</p>
+        <p>Project: AI-Based Skin Lesion Image Analysis System</p>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 SKINDERMO. All rights reserved.</p>
+    <p>Educational prototype — not a substitute for professional medical advice.</p>
+</footer>
+</main>
+
+    <!-- Connect JavaScript -->
+    <script src="script.js"></script>
+    <script src="./auth.js"></script>
+    <script src="./history.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+</body>
+</html>
